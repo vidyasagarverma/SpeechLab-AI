@@ -1,0 +1,15 @@
+numpy
+scipy
+librosa
+soundfile
+matplotlib
+praat-parselmouth
+fastapi
+uvicorn[standard]
+python-multipart
+
+httpx
+python-dotenv
+
+# Optional expressive local speech; install separately after accepting model terms
+# pip install "neutts[all]"

@@ -1,0 +1,267 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SpeechLab AI</title>
+
+<style>
+:root {
+  font-family: system-ui, sans-serif;
+  color: #e8efff;
+  background: #0d1527;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  max-width: 950px;
+  margin: 25px auto;
+  padding: 0 18px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+h1 { font-size: 24px; }
+h2 { font-size: 18px; }
+
+.panel {
+  background: #16223a;
+  border: 1px solid #2b3d58;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 14px 0;
+}
+
+button {
+  padding: 10px 15px;
+  border: 0;
+  border-radius: 9px;
+  background: #167cc5;
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: #30405d;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+input[type=text] {
+  background: #0e1729;
+  color: white;
+  border: 1px solid #50617a;
+  border-radius: 9px;
+  padding: 13px;
+  flex: 1;
+  min-width: 100px;
+}
+
+.chat {
+  height: 430px;
+  overflow: auto;
+  background: #0e1729;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 11px 14px;
+  border-radius: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.user {
+  align-self: flex-end;
+  background: #175c8d;
+}
+
+.assistant {
+  align-self: flex-start;
+  background: #293a54;
+}
+
+#chatplots:empty {
+  display: none;
+}
+
+#chatplots {
+  margin-top: 15px;
+}
+
+#chatplots img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  background: white;
+  border-radius: 10px;
+  margin: 8px 0;
+}
+
+small, #status, #chatstatus {
+  color: #afc2da;
+}
+
+audio {
+  max-width: 100%;
+}
+
+.upload {
+  display: inline-flex;
+  align-items: center;
+  background: #30405d;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.upload input {
+  display: none;
+}
+
+#question {
+  flex: 1;
+}
+
+@media(max-width:600px) {
+  .chat { height: 55vh; }
+
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎙 SpeechLab AI</h1>
+  <small>Your conversational speech scientist</small>
+</header>
+
+<section class="panel">
+
+  <h2>Your audio</h2>
+
+  <div class="actions">
+
+    <button id="start">● Record</button>
+
+    <button id="stop" disabled>
+      ■ Stop
+    </button>
+
+    <label class="upload">
+      Upload audio
+      <input
+        type="file"
+        id="audiofile"
+        accept="audio/*,.wav,.mp3,.flac,.ogg,.m4a"
+      >
+    </label>
+
+    <button id="analyze" disabled>
+      Process audio
+    </button>
+
+  </div>
+
+  <p id="status">
+    Record or upload audio to begin.
+  </p>
+
+  <audio id="player" controls></audio>
+
+</section>
+
+<section class="panel">
+
+  <h2>Talk to SpeechLab</h2>
+
+  <div
+    id="messages"
+    class="chat"
+    aria-live="polite"
+  >
+    <div class="bubble assistant">
+      Hello! Upload or record your voice.
+      Once it's processed, ask me anything
+      about its acoustic characteristics.
+
+      You can also request a waveform,
+      spectrogram, or pitch contour.
+    </div>
+  </div>
+
+  <p id="chatstatus">
+    Waiting for audio
+  </p>
+
+  <div class="actions">
+
+    <input
+      id="question"
+      type="text"
+      placeholder="Ask anything about your recording..."
+      disabled
+    >
+
+    <button id="ask" disabled>
+      Send
+    </button>
+
+    <button id="voiceask" disabled>
+      🎤 Talk
+    </button>
+
+  </div>
+
+  <p>
+    <label>
+      <input
+        type="checkbox"
+        id="speak"
+        checked
+      >
+      Speak replies aloud
+    </label>
+  </p>
+
+  <div id="chatplots"></div>
+
+</section>
+
+<script src="/static/app.js"></script>
+
+</body>
+</html>

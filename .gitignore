@@ -1,0 +1,48 @@
+# Python environments
+.venv/
+venv/
+env/
+env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Model weights and caches
+models/
+model_cache/
+.cache/
+*.pt
+*.pth
+*.onnx
+*.bin
+*.safetensors
+*.ckpt
+
+# Audio recordings
+recordings/
+*.wav
+*.mp3
+*.flac
+
+# Frontend dependencies
+node_modules/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

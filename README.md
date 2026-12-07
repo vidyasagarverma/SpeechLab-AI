@@ -133,8 +133,8 @@ This is a research prototype, not a validated diagnostic or demographic assessme
 
 <div align="center">
 
-**Developed by Vidya Sagar**  
-MSc Speech Technology · University of Groningen
+**Developed by  Sagar**  
+
 
 [GitHub](https://github.com/vidyasagarverma) · [SpeechBuilder AI](https://github.com/vidyasagarverma/SpeechBuilder-AI)
 
